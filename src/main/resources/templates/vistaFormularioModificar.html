@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://thymeleaf.org">
+    <head>
+        <title>Modificaciones</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+
+        <form th:object="${incidencia}" th:action="@{/modificarIncidencia}" method="post">
+
+            <input type="hidden" th:field="*{id}">
+
+            <label>Título:</label>
+            <input type="text" th:field="*{titulo}">
+            <br><br>
+
+            <label>Descripción:</label>
+            <input type="text" th:field="*{descripcion}">
+            <br><br>
+
+
+            
+            
+            <label>Estado:</label>
+            <select th:field="*{estado}">
+                <option value="ABIERTO">ABIERTO</option>
+                <option value="EN PROCESO">EN PROCESO</option>
+                <option value="CERRADO">CERRADO</option>
+            </select>
+            <br><br>
+
+            <label>Prioridad:</label>
+            <select th:field="*{prioridad}">
+                <option value="BAJA">BAJA</option>
+                <option value="MEDIA">MEDIA</option>
+                <option value="ALTA">ALTA</option>
+            </select>
+            <br><br>
+
+            <label>cambiar trabajador: </label>
+            <select th:field="*{trabajador}"> !<!--  la lista la cree en serviceImp con model -->
+                <option th:each="trabajador : ${trabajadoresLista}" 
+                        th:value="${trabajador.id}"
+                        th:text="${trabajador.nom + ' ' + trabajador.apellido}"> 
+                </option>
+            </select>
+
+            <input type="submit" value="Guardar cambios">
+            <br> <br>
+            <a th:href="@{/mirarListadoAbiertas}">Cancelar cambios</a>
+
+        </form>
+
+
+    </body>
+</html>

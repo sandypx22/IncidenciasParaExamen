@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://thymeleaf.org">
+    <head>
+        <title>Crear trabajador</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+         <!<!-- post pq va a recoegr d atos y terminar de rellenar con model -->
+        <form th:object="${trabajador}" th:action="@{/pagCrearTrabajador}" method="post">
+
+            <label> Nombre </label>
+            <input type="text" th:field="*{nom}">
+            <br> <br>
+
+            <label> Apellido </label>
+            <input type="text" th:field="*{apellido}">
+            <br> <br>
+
+            <label> Email </label>
+            <input type="text" th:field="*{email}">
+            <br> <br>
+
+            
+            
+            <input type="submit" value="Crear">
+        </form>
+        <br>
+        <a th:href="@{/paginaInicio}">Volver al inicio</a>
+    </body>
+</html>

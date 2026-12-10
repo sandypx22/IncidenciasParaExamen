@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Inicio</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <h1>INICIO</h1>
+        <br>
+        <h2>INCIDENCIAS</h2>
+      
+        <p th:text="${msjBien}"> </p> <!-- el msj de cuando se crea la incidencia y retorna aqui de nvo -->
+
+        <!<!-- estas urls apuntan a los url del controller -->
+        <a th:href="@{/mirarListadoAbiertas}"> Listado de incidencias abiertas</a>
+        <br><br>
+        <a th:href="@{/pagAñadir}"> Crear incidencia</a>
+        <br><br>
+        <a th:href="@{/mirarListadoCerradas}">Listado de incidencias cerradas</a>
+
+        <br><br>
+        <h2>TRABAJADORES</h2> 
+      
+        <a th:href="@{/pagCrearTrabajador}">Crear trabajador</a>
+        <br><br>
+        <a th:href="@{/listaTrabajadores}">Listado trabajadores</a>
+        <br><br>
+        <a th:href="@{/estadisticasTrabajador}">Estadisticas</a>
+        
+
+    </body>
+</html>

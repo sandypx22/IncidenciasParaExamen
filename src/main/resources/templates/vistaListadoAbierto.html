@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://thymeleaf.org">
+    <head>
+        <title>Incidencias</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <h1>Listado de incidencias Abiertas:</h1>
+        <br>
+
+        <table>
+
+            <tr>
+                <th> Id </th>
+                <th> Titulo </th>
+                <th> Descripcion </th>
+                <th> Fecha apertura </th>
+                <th> Estado </th>
+                <th> Prioridad </th>
+                <th>Trabajador asignado</th> 
+                <th>Opciones</th>
+
+            </tr>
+
+            <tr th:each="incidencia : ${incidenciasAbiertas}">
+                <td th:text="${incidencia.id}"></td>
+                <td th:text="${incidencia.titulo}"></td>
+                <td th:text="${incidencia.descripcion}"></td>
+                <td th:text="${incidencia.fechaApertura}"></td>
+                <td th:text="${incidencia.estado}"></td>
+                <td th:text="${incidencia.prioridad}"></td>
+                <td th:text="${incidencia.trabajador != null ? incidencia.trabajador.nom + ' ' + incidencia.trabajador.apellido : 'Sin asignar'}"> </td>
+                <!-- si es distinto a null q muestr el nombre si no, q slga sin asignar -->
+
+                <td>
+                    <a th:href="@{'/modificarIncidencia/' + ${incidencia.id}}">Modificar</a> <!-- añado el id en la ruta -->
+                    <a th:href="@{'/prepararBorrado/' + ${incidencia.id}}">Borrar</a>
+                </td>
+            </tr>
+        </table>
+        <br>
+
+        <a th:href="@{/paginaInicio}">Volver al inicio</a>
+
+    </table>
+
+</body>
+</html>

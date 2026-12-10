@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://thymeleaf.org">
+    <head>
+        <title>Detalles trabajador</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <h1>Datos del trabajador</h1>
+
+        <p>ID:<span th:text="${trabajador.id}"></span></p>
+
+        <p>Nombre:<span th:text="${trabajador.nom}"></span> </p>
+
+        <p>Apellido: <span th:text="${trabajador.apellido}"></span></p>
+
+        <p>Email: <span th:text="${trabajador.email}"></span></p>
+
+        <p>Fecha de alta:<span th:text="${trabajador.fechaAlta}"></span> </p>
+
+        <a th:href="@{/listaTrabajadores}">Volver</a>
+    </body>
+</html>

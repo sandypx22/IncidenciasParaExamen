@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://thymeleaf.org">
+    <head>
+        <title>Modif trabajador</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <form th:object="${trabajador}" th:action="@{/modificarTrabajador}" method="post">
+
+            <input type="hidden" th:field="*{id}">
+
+            <label> Nombre </label>
+            <input type="text" th:field="*{nom}">
+            <br> <br>
+
+            <label> Apellido </label>
+            <input type="text" th:field="*{apellido}">
+            <br> <br>
+
+            <label> Email </label>
+            <input type="text" th:field="*{email}">
+            <br> <br>
+
+            <label> Fecha de Alta</label>
+            <input type="date" th:field="*{fechaAlta}">
+
+            <br><br>
+
+            <input type="submit" value="Guardar cambios">
+
+        </form>
+    </body>
+</html>

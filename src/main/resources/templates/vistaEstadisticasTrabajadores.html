@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://thymeleaf.org">
+    <head>
+        <title>Estadisticas</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+        <body>
+
+            <h1>Estadísticas de trabajadores</h1>
+
+            <table>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Apellido</th>
+                    <th>Incidencias cerradas</th>
+                </tr>
+
+                <!-- Uso esta funcionalidad del thymeleaf que me permite saber informacion de lo que voy recorriendo -->
+                <tr th:each="trabajador, posicion : ${trabajadoresLista}">
+
+                    <td th:text="${trabajador.id}"></td>
+                    <td th:text="${trabajador.nom}"></td>
+                    <td th:text="${trabajador.apellido}"></td>
+                    <td th:text="${cantidadesCerradas[posicion.index]}"></td> <!-- uso posicion y le hago . index para saber en q pos se encuetra -->
+
+                </tr>
+
+            </table>
+
+            <br>
+
+            <a th:href="@{/paginaInicio}">Volver al inicio</a>
+
+        </body>
+    </html>
