@@ -12,7 +12,9 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
     <body>
         <h2>¿Seguro que quieres borrar esta incidencia?</h2>
 
-        <a th:href="@{'/borrarInci/' + ${incidencia.id}}">Borrar</a>
+        <form th:action="@{'/borrarInci/' + ${incidencia.id}}" method="post">
+    <button type="submit">Borrar</button>
+        </form>
 
         <a th:href="@{/mirarListadoAbiertas}">Volver</a>
     </body>

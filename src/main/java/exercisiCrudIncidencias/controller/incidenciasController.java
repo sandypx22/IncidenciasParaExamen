@@ -87,12 +87,9 @@ public class incidenciasController {
         
     }
     
-    @GetMapping("/borrarInci/{id}")
-    public String borrarIncidencia(
-            @PathVariable Long id, Model model) {
-        
-        return incidenciaService.borrarIncidencia(id);
-        
+    @PostMapping("/borrarInci/{id}")
+    public String borrarIncidencia(@PathVariable Long id) {
+        return incidenciaService.borrarIncidencia(id);   // lo que ya tenga
     }
     
     @GetMapping("/mirarListadoCerradas")
