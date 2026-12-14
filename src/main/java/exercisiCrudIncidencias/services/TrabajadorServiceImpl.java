@@ -62,7 +62,7 @@ public class TrabajadorServiceImpl implements TrabajadorService {
         Long cantidad = incidenciaDAO.contarIncidenciasTrabajador(id); //comprobacion para ver si tiene incidencia asociada
 
         if (cantidad > 0) {
-            return "redirect:/vistaErrorBorrrarTrabajador";
+            return "vistaErrorBorrarTrabajador";
         }
 
         trabajadorDAO.deleteById(id); //lo borro realemnte
